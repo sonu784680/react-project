@@ -1,0 +1,89 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div className="header">
+        <h1>🎯 Face Detection App</h1>
+        <p>Advanced real-time face detection using my camera</p>
+    </div>
+
+    <div className="status loading" id="status">
+        <div className="loading-spinner"></div>
+        Initializing face detection...
+    </div>
+
+    <div className="camera-container">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <div className="controls">
+        <button className="btn btn-primary" id="startBtn">Start Camera</button>
+        <button className="btn btn-secondary" id="stopBtn" disabled>Stop Camera</button>
+    </div>
+
+    <div className="face-count">
+        <h3>Faces Detected</h3>
+        <div className="count" id="faceCount">0</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>GeoLocation Test</title>
+</head>
+
+<body>
+    <h2>My Location</h2>
+    <p id="location">Fetching location...</p>
+
+    <script>
+        async function getGeoLocation() {
+            return new Promise((resolve, reject) => {
+                if (!navigator.geolocation) {
+                    reject("Geolocation is not supported by your browser.");
+                } else {
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            resolve({
+                                latitude: position.coords.latitude,
+                                longitude: position.coords.longitude,
+                                timestamp: position.timestamp
+                            });
+                        },
+                        (error) => {
+                            reject(error.message);
+                        }
+                    );
+                }
+            });
+        }
+
+        async function showLocation() {
+            const output = document.getElementById("location");
+            try {
+                const location = await getGeoLocation();
+                output.textContent =
+                    `Latitude: ${location.latitude}, Longitude: ${location.longitude}`;
+            } catch (error) {
+                output.textContent = `Error: ${error}`;
+            }
+        }
+
+        showLocation();
+    </script>
+</body>
+
+</html>
